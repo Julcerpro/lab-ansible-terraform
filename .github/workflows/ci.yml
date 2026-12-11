@@ -1,4 +1,4 @@
-﻿name: CI - Validacion de Sintaxis
+name: CI - Validacion de Sintaxis
 
 on:
   pull_request:

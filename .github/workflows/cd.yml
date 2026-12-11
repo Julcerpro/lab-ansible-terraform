@@ -1,4 +1,4 @@
-﻿name: CD - Despliegue en Runner Local
+name: CD - Despliegue en Runner Local
 
 on:
   push:
