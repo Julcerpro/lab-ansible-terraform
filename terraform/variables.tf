@@ -1,16 +1,21 @@
-variable "eve_ng_ip" {
-  description = "Direccion IP del servidor EVE-NG"
-  type        = string
+variable "eve_url" {
+  type    = string
+  default = "http://192.168.233.128"
 }
 
-variable "lab_name" {
-  description = "Nombre del laboratorio en EVE-NG"
-  type        = string
-  default     = "Topologia_MPLS_Pinto.unl"
+variable "eve_user" {
+  type    = string
+  default = "admin"
 }
 
-variable "routers" {
-  description = "Routers de la topologia MPLS"
-  type        = list(string)
-  default     = ["PE_1", "PE_2", "P_1", "P_2", "RR_1"]
+variable "eve_password" {
+  type      = string
+  sensitive = true
+  default   = "eve"
+}
+
+variable "iol_image" {
+  description = "Binario IOS L3 instalado en /opt/unetlab/addons/iol/bin/"
+  type        = string
+  default     = "i86bi-linux-l3-adventerprisek9-15.4.1T.bin"
 }
