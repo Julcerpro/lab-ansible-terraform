@@ -10,5 +10,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Preparar entorno de despliegue
         run: pwd && ls -la
+
+      - name: Desplegar en EVE-NG con Terraform
+        run: |
+          cd terraform
+          terraform init
+          terraform apply -auto-approve
