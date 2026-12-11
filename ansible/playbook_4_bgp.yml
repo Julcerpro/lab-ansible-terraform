@@ -1,0 +1,9 @@
+---
+- name: Configuracion fase playbook_4_bgp.yml
+  hosts: mpls_routers
+  gather_facts: false
+  tasks:
+    - name: Consultar estado de interfaces
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief
