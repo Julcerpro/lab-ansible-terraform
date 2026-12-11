@@ -92,3 +92,14 @@ resource "eveng_node" "r_prueba" {
   left     = 900
   top      = 100
 }
+
+resource "eveng_node" "r_prueba" {
+  lab_path = "/Topologia_MPLS_Pinto_TF.unl"
+  name     = "R_PRUEBA"
+  template = "iol"
+  type     = "iol"
+  image    = "i86bi-linux-l3-adventerprisek9-15.4.1T.bin"
+  ethernet = 2
+  left     = 900
+  top      = 100
+}
