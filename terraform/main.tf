@@ -83,7 +83,7 @@ resource "eveng_node" "pe_2" {
 }
 
 resource "eveng_node" "r_prueba" {
-  lab_path = "/Nombre_De_Tu_Otra_Topologia.unl"
+  lab_path = "/Topologia_MPLS_Pinto_TF.unl"
   name     = "R_PRUEBA"
   template = "iol"
   type     = "iol"
