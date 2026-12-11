@@ -1,6 +1,6 @@
 name: CI - Validacion de Sintaxis
 
-on:
+on# 
   pull_request:
     branches: [ "main" ]
 
