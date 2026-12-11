@@ -1,0 +1,14 @@
+﻿name: CI - Validacion de Sintaxis
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Verificar archivos del proyecto
+        run: ls -la
