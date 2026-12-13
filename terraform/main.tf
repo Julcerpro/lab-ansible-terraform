@@ -81,3 +81,15 @@ resource "eveng_node" "pe_2" {
   left     = 680
   top      = 220
 }
+
+resource "eveng_node" "PRUEBA-6" {
+  lab_path = eveng_lab.mpls_lab.path
+  name     = "PE_2"
+  template = "iol"
+  type     = "iol"
+  image    = var.iol_image
+  ethernet = 2
+  left     = 680
+  top      = 220
+}
+

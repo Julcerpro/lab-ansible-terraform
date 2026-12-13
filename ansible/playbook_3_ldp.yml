@@ -1,6 +1,6 @@
 ---
 - name: Configuracion fase playbook_3_ldp.yml
-  hosts: mpls_routers
+  hosts: routers
   gather_facts: false
   tasks:
     - name: Consultar estado de interfaces
