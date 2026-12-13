@@ -2,7 +2,7 @@ terraform {
   required_version = ">= 1.5.0"
   required_providers {
     eveng = {
-      source  = "CorentinPtrl/eveng"
+      source = "CorentinPtrl/eveng"
     }
   }
 }
@@ -80,4 +80,38 @@ resource "eveng_node" "pe_2" {
   ethernet = 2
   left     = 680
   top      = 220
+}
+
+resource "eveng_node" "r_nuevo" {
+  lab_path = eveng_lab.mpls_lab.path
+  name     = "R_NUEVO"
+  template = "iol"
+  type     = "iol"
+  image    = var.iol_image
+  ethernet = 2
+  left     = 440
+  top      = 420
+}
+
+resource "eveng_node" "r_prueba_3" {
+  lab_path = eveng_lab.mpls_lab.path
+  name     = "R_PRUEBA_3"
+  template = "iol"
+  type     = "iol"
+  image    = var.iol_image
+  ethernet = 2
+  left     = 600
+  top      = 420
+}
+
+
+resource "eveng_node" "r_prueba_100" {
+  lab_path = eveng_lab.mpls_lab.path
+  name     = "R_PRUEBA_100"
+  template = "iol"
+  type     = "iol"
+  image    = var.iol_image
+  ethernet = 2
+  left     = 760
+  top      = 420
 }

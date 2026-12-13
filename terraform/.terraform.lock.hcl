@@ -2,8 +2,7 @@
 # Manual edits may be lost in future updates.
 
 provider "registry.terraform.io/corentinptrl/eveng" {
-  version     = "0.1.7"
-  constraints = "~> 0.1"
+  version = "0.1.7"
   hashes = [
     "h1:sMtf4l+6dN2g/Txa6EEc51uwltEumj2mGLXoV3uZhB0=",
     "zh:114a58f5e014b9544df2617c36dab229eac4fd7c4afac7b420c834bde30e34b5",

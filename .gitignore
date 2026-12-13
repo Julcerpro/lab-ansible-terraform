@@ -1,0 +1,11 @@
+
+# Archivos locales de Terraform y credenciales
+terraform/terraform.tfvars
+terraform/*.tfstate*
+terraform/.terraform/
+terraform/terraform.tfvars
+terraform/*.tfstate*
+terraform/.terraform/
+terraform/terraform.tfvars
+terraform/*.tfstate*
+terraform/.terraform/
