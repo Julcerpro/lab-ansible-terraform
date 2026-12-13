@@ -103,3 +103,15 @@ resource "eveng_node" "r_prueba_3" {
   left     = 600
   top      = 420
 }
+
+
+resource "eveng_node" "r_prueba_100" {
+  lab_path = eveng_lab.mpls_lab.path
+  name     = "R_PRUEBA_100"
+  template = "iol"
+  type     = "iol"
+  image    = var.iol_image
+  ethernet = 2
+  left     = 760
+  top      = 420
+}
