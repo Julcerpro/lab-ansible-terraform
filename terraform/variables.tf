@@ -1,6 +1,6 @@
 variable "eve_url" {
   type    = string
-  default = "http://192.168.233.130"
+  default = "http://192.168.223.130"
 }
 
 variable "eve_user" {
