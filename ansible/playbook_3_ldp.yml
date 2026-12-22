@@ -1,9 +1,26 @@
 ---
-- name: Configuracion fase playbook_3_ldp.yml
+- name: Fase 3 - MPLS LDP
   hosts: routers
   gather_facts: false
+  become: true
+  become_method: enable
+  vars:
+    node: "{{ mpls_nodes[inventory_hostname] }}"
   tasks:
-    - name: Consultar estado de interfaces
+    - name: Configurar LDP router-id y protocolo
+      cisco.ios.ios_config:
+        lines:
+          - "mpls ldp router-id Loopback0 force"
+          - "mpls ip"
+
+    - name: Activar MPLS IP en interfaces core
+      cisco.ios.ios_config:
+        parents: "interface {{ item }}"
+        lines:
+          - "mpls ip"
+      loop: "{{ node.core_intfs }}"
+
+    - name: Verificar vecinos LDP
       cisco.ios.ios_command:
         commands:
-          - show ip interface brief
+          - "show mpls ldp neighbor"

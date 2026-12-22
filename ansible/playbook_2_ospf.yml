@@ -1,9 +1,21 @@
 ---
-- name: Configuracion fase playbook_2_ospf.yml
+- name: Fase 2 - Enrutamiento interno OSPF
   hosts: routers
   gather_facts: false
+  become: true
+  become_method: enable
+  vars:
+    node: "{{ mpls_nodes[inventory_hostname] }}"
   tasks:
-    - name: Consultar estado de interfaces
+    - name: Configurar proceso OSPF 1
+      cisco.ios.ios_config:
+        parents: "router ospf 1"
+        lines:
+          - "router-id {{ node.lo0 }}"
+          - "network {{ node.lo0 }} 0.0.0.0 area 0"
+          - "network 10.10.10.0 0.0.0.255 area 0"
+
+    - name: Verificar vecinos OSPF
       cisco.ios.ios_command:
         commands:
-          - show ip interface brief
+          - "show ip ospf neighbor"

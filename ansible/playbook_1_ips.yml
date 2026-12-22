@@ -1,9 +1,64 @@
 ---
-- name: Configuracion fase playbook_1_ips.yml
+- name: Fase 1 - Direccionamiento IP core y loopbacks
   hosts: routers
   gather_facts: false
+  become: true
+  become_method: enable
+  vars:
+    node: "{{ mpls_nodes[inventory_hostname] }}"
   tasks:
-    - name: Consultar estado de interfaces
-      cisco.ios.ios_command:
-        commands:
-          - show ip interface brief
+    - name: Configurar Loopback0
+      cisco.ios.ios_config:
+        parents: "interface Loopback0"
+        lines:
+          - "ip address {{ node.lo0 }} 255.255.255.255"
+          - "no shutdown"
+
+    - name: Configurar enlaces core de PE-01-PRINCIPAL
+      when: inventory_hostname == 'PE-01-PRINCIPAL'
+      cisco.ios.ios_config:
+        parents: "interface Ethernet0/0"
+        lines:
+          - "ip address 10.10.10.1 255.255.255.252"
+          - "no shutdown"
+
+    - name: Configurar enlaces core de PE-MATRIZ-BACKUP
+      when: inventory_hostname == 'PE-MATRIZ-BACKUP'
+      cisco.ios.ios_config:
+        parents: "interface Ethernet0/0"
+        lines:
+          - "ip address 10.10.10.5 255.255.255.252"
+          - "no shutdown"
+
+    - name: Configurar enlaces core de P
+      when: inventory_hostname == 'P'
+      cisco.ios.ios_config:
+        lines:
+          - "interface Ethernet0/0"
+          - " ip address 10.10.10.2 255.255.255.252"
+          - " no shutdown"
+          - "interface Ethernet0/1"
+          - " ip address 10.10.10.6 255.255.255.252"
+          - " no shutdown"
+          - "interface Ethernet0/2"
+          - " ip address 10.10.10.14 255.255.255.252"
+          - " no shutdown"
+          - "interface Ethernet0/3"
+          - " ip address 10.10.10.10 255.255.255.252"
+          - " no shutdown"
+
+    - name: Configurar enlace core de RR
+      when: inventory_hostname == 'RR'
+      cisco.ios.ios_config:
+        parents: "interface Ethernet0/0"
+        lines:
+          - "ip address 10.10.10.9 255.255.255.252"
+          - "no shutdown"
+
+    - name: Configurar enlace core de PE-02
+      when: inventory_hostname == 'PE-02'
+      cisco.ios.ios_config:
+        parents: "interface Ethernet0/0"
+        lines:
+          - "ip address 10.10.10.13 255.255.255.252"
+          - "no shutdown"

@@ -1,0 +1,36 @@
+---
+mpls_nodes:
+  PE-01-PRINCIPAL:
+    lo0: "1.1.1.1"
+    bgp_asn: 65000
+    core_intfs: ["Ethernet0/0"]
+    vrf_intfs:
+      - name: "Ethernet0/1"
+        vrf: "MATRIZ"
+        ip: "10.20.20.1 255.255.255.252"
+  PE-MATRIZ-BACKUP:
+    lo0: "1.1.1.2"
+    bgp_asn: 65000
+    core_intfs: ["Ethernet0/0"]
+    vrf_intfs:
+      - name: "Ethernet0/1"
+        vrf: "MATRIZ"
+        ip: "10.20.20.5 255.255.255.252"
+  P:
+    lo0: "1.1.1.3"
+    bgp_asn: 65000
+    core_intfs: ["Ethernet0/0", "Ethernet0/1", "Ethernet0/2", "Ethernet0/3"]
+    vrf_intfs: []
+  RR:
+    lo0: "1.1.1.4"
+    bgp_asn: 65000
+    core_intfs: ["Ethernet0/0"]
+    vrf_intfs: []
+  PE-02:
+    lo0: "1.1.1.5"
+    bgp_asn: 65000
+    core_intfs: ["Ethernet0/0"]
+    vrf_intfs:
+      - name: "Ethernet0/1"
+        vrf: "SUCURSAL"
+        ip: "10.20.20.9 255.255.255.252"

@@ -1,9 +1,48 @@
 ---
-- name: Configuracion fase playbook_4_bgp.yml
-  hosts: routers
+- name: Fase 4 - BGP y VPNv4 con Route Reflector
+  hosts: pe_routers:pe_extra:route_reflectors
   gather_facts: false
+  become: true
+  become_method: enable
+  vars:
+    node: "{{ mpls_nodes[inventory_hostname] }}"
+    rr_ip: "1.1.1.4"
+    pe_clients:
+      - "1.1.1.1"
+      - "1.1.1.2"
+      - "1.1.1.5"
   tasks:
-    - name: Consultar estado de interfaces
-      cisco.ios.ios_command:
-        commands:
-          - show ip interface brief
+    - name: Configurar BGP en PEs
+      when: inventory_hostname != 'RR'
+      cisco.ios.ios_config:
+        parents: "router bgp {{ node.bgp_asn }}"
+        lines:
+          - "bgp router-id {{ node.lo0 }}"
+          - "neighbor {{ rr_ip }} remote-as {{ node.bgp_asn }}"
+          - "neighbor {{ rr_ip }} update-source Loopback0"
+          - "address-family vpnv4"
+          - " neighbor {{ rr_ip }} activate"
+          - " neighbor {{ rr_ip }} send-community both"
+          - " exit-address-family"
+
+    - name: Definir vecinos iBGP en RR (nivel router bgp)
+      when: inventory_hostname == 'RR'
+      cisco.ios.ios_config:
+        parents: "router bgp {{ node.bgp_asn }}"
+        lines:
+          - "bgp router-id {{ node.lo0 }}"
+          - "neighbor {{ item }} remote-as {{ node.bgp_asn }}"
+          - "neighbor {{ item }} update-source Loopback0"
+      loop: "{{ pe_clients }}"
+
+    - name: Activar VPNv4 y route-reflector-client en RR
+      when: inventory_hostname == 'RR'
+      cisco.ios.ios_config:
+        parents:
+          - "router bgp {{ node.bgp_asn }}"
+          - "address-family vpnv4"
+        lines:
+          - "neighbor {{ item }} activate"
+          - "neighbor {{ item }} send-community both"
+          - "neighbor {{ item }} route-reflector-client"
+      loop: "{{ pe_clients }}"

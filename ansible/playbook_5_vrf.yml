@@ -1,9 +1,35 @@
 ---
-- name: Configuracion fase playbook_5_vrf.yml
-  hosts: routers
+- name: Fase 5 - VRFs y enlaces PE-CE
+  hosts: pe_routers:pe_extra
   gather_facts: false
+  become: true
+  become_method: enable
+  vars:
+    node: "{{ mpls_nodes[inventory_hostname] }}"
   tasks:
-    - name: Consultar estado de interfaces
-      cisco.ios.ios_command:
-        commands:
-          - show ip interface brief
+    - name: Definir VRF MATRIZ
+      when: inventory_hostname in ['PE-01-PRINCIPAL', 'PE-MATRIZ-BACKUP']
+      cisco.ios.ios_config:
+        lines:
+          - "ip vrf MATRIZ"
+          - " rd 65000:10"
+          - " route-target export 65000:10"
+          - " route-target import 65000:10"
+
+    - name: Definir VRF SUCURSAL
+      when: inventory_hostname == 'PE-02'
+      cisco.ios.ios_config:
+        lines:
+          - "ip vrf SUCURSAL"
+          - " rd 65000:20"
+          - " route-target export 65000:20"
+          - " route-target import 65000:20"
+
+    - name: Asignar VRF e IP en interfaz hacia CE
+      cisco.ios.ios_config:
+        parents: "interface {{ item.name }}"
+        lines:
+          - "ip vrf forwarding {{ item.vrf }}"
+          - "ip address {{ item.ip }}"
+          - "no shutdown"
+      loop: "{{ node.vrf_intfs }}"
