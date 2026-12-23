@@ -1,5 +1,5 @@
 ---
-- name: Fase 2 - Enrutamiento interno OSPF
+- name: Fase 2 - OSPF 100 Area 0 y point-to-point
   hosts: routers
   gather_facts: false
   become: true
@@ -7,15 +7,24 @@
   vars:
     node: "{{ mpls_nodes[inventory_hostname] }}"
   tasks:
-    - name: Configurar proceso OSPF 1
+    - name: Configurar OSPF 100
       cisco.ios.ios_config:
-        parents: "router ospf 1"
+        parents: "router ospf 100"
         lines:
           - "router-id {{ node.lo0 }}"
           - "network {{ node.lo0 }} 0.0.0.0 area 0"
-          - "network 10.10.10.0 0.0.0.255 area 0"
+          - "mpls ldp sync"
 
-    - name: Verificar vecinos OSPF
-      cisco.ios.ios_command:
-        commands:
-          - "show ip ospf neighbor"
+    - name: Publicar redes core en OSPF 100
+      cisco.ios.ios_config:
+        parents: "router ospf 100"
+        lines:
+          - "network {{ item.net }} area 0"
+      loop: "{{ node.core_intfs }}"
+
+    - name: Definir interfaces core como point-to-point
+      cisco.ios.ios_config:
+        parents: "interface {{ item.name }}"
+        lines:
+          - "ip ospf network point-to-point"
+      loop: "{{ node.core_intfs }}"

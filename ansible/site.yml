@@ -1,0 +1,6 @@
+---
+- import_playbook: playbook_1_ips.yml
+- import_playbook: playbook_2_ospf.yml
+- import_playbook: playbook_3_ldp.yml
+- import_playbook: playbook_4_bgp.yml
+- import_playbook: playbook_5_vrf.yml

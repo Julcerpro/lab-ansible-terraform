@@ -1,5 +1,5 @@
 ---
-- name: Fase 5 - VRFs y enlaces PE-CE
+- name: Fase 5 - VRF UIC2026, rutas estaticas y eBGP
   hosts: pe_routers:pe_extra
   gather_facts: false
   become: true
@@ -7,25 +7,15 @@
   vars:
     node: "{{ mpls_nodes[inventory_hostname] }}"
   tasks:
-    - name: Definir VRF MATRIZ
-      when: inventory_hostname in ['PE-01-PRINCIPAL', 'PE-MATRIZ-BACKUP']
+    - name: Crear VRF UIC2026
       cisco.ios.ios_config:
+        parents: "ip vrf UIC2026"
         lines:
-          - "ip vrf MATRIZ"
-          - " rd 65000:10"
-          - " route-target export 65000:10"
-          - " route-target import 65000:10"
+          - "rd 65000:1"
+          - "route-target export 65000:1"
+          - "route-target import 65000:1"
 
-    - name: Definir VRF SUCURSAL
-      when: inventory_hostname == 'PE-02'
-      cisco.ios.ios_config:
-        lines:
-          - "ip vrf SUCURSAL"
-          - " rd 65000:20"
-          - " route-target export 65000:20"
-          - " route-target import 65000:20"
-
-    - name: Asignar VRF e IP en interfaz hacia CE
+    - name: Asignar VRF UIC2026 e IP en Ethernet0/1
       cisco.ios.ios_config:
         parents: "interface {{ item.name }}"
         lines:
@@ -33,3 +23,46 @@
           - "ip address {{ item.ip }}"
           - "no shutdown"
       loop: "{{ node.vrf_intfs }}"
+
+    - name: Redistribuir conectadas en VRF UIC2026
+      cisco.ios.ios_config:
+        parents:
+          - "router bgp {{ node.bgp_asn }}"
+          - "address-family ipv4 vrf UIC2026"
+        lines:
+          - "redistribute connected"
+
+    - name: Publicar red VRF local (si aplica)
+      when: node.vrf_net is defined
+      cisco.ios.ios_config:
+        parents:
+          - "router bgp {{ node.bgp_asn }}"
+          - "address-family ipv4 vrf UIC2026"
+        lines:
+          - "network {{ node.vrf_net }}"
+
+    - name: Configurar eBGP hacia CE-MATRIZ-PRINCIPAL en PE-01-PRINCIPAL
+      when: node.ebgp_peer is defined
+      cisco.ios.ios_config:
+        parents:
+          - "router bgp {{ node.bgp_asn }}"
+          - "address-family ipv4 vrf UIC2026"
+        lines:
+          - "neighbor {{ node.ebgp_peer }} remote-as {{ node.ebgp_asn }}"
+          - "neighbor {{ node.ebgp_peer }} activate"
+
+    - name: Crear rutas estaticas VRF en PE-02
+      when: node.static_routes is defined
+      cisco.ios.ios_config:
+        lines:
+          - "ip route vrf UIC2026 {{ item }}"
+      loop: "{{ node.static_routes }}"
+
+    - name: Redistribuir estaticas en PE-02
+      when: node.static_routes is defined
+      cisco.ios.ios_config:
+        parents:
+          - "router bgp {{ node.bgp_asn }}"
+          - "address-family ipv4 vrf UIC2026"
+        lines:
+          - "redistribute static"

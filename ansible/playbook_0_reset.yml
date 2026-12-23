@@ -1,0 +1,21 @@
+---
+- name: Fase 0 - Limpiar estado previo MPLS/OSPF/BGP/VRF en routers IOL
+  hosts: routers
+  gather_facts: false
+  become: true
+  become_method: enable
+  tasks:
+    - name: Remover procesos BGP y OSPF previos
+      cisco.ios.ios_config:
+        lines:
+          - "no router bgp 65000"
+          - "no router ospf 100"
+          - "no router ospf 1"
+
+    - name: Remover VRFs previas (si existen)
+      when: inventory_hostname in ['PE-01-PRINCIPAL', 'PE-MATRIZ-BACKUP', 'PE-02']
+      cisco.ios.ios_config:
+        lines:
+          - "no ip vrf MATRIZ"
+          - "no ip vrf SUCURSAL"
+          - "no ip vrf UIC2026"

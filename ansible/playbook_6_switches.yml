@@ -1,0 +1,46 @@
+---
+- name: Fase 6 - Capa 2 (VLANs 10/20, Trunks dot1q y Acceso)
+  hosts: switches
+  gather_facts: false
+  become: true
+  become_method: enable
+  vars:
+    sw: "{{ ejercicio_uic2026.switches[inventory_hostname] }}"
+  tasks:
+    - name: Crear VLANs 10 y 20 en SW-ACCESO-01
+      when: inventory_hostname == 'SW-ACCESO-01'
+      cisco.ios.ios_config:
+        lines:
+          - "vlan 10"
+          - " name OPERACIONES"
+          - " state active"
+          - "vlan 20"
+          - " name ADM"
+          - " state active"
+
+    - name: Crear VLANs 10 y 20 en SW-DS-01 y SW-CORE
+      when: inventory_hostname != 'SW-ACCESO-01'
+      cisco.ios.ios_config:
+        lines:
+          - "vlan 10"
+          - " state active"
+          - "vlan 20"
+          - " state active"
+
+    - name: Configurar puertos trunk
+      cisco.ios.ios_config:
+        parents: "interface range {{ sw.trunk_intfs }}"
+        lines:
+          - "switchport trunk encapsulation dot1q"
+          - "switchport mode trunk"
+          - "switchport trunk allowed vlan 10,20"
+          - "no shutdown"
+
+    - name: Configurar puerto de acceso en SW-ACCESO-01
+      when: sw.access_intf is defined
+      cisco.ios.ios_config:
+        parents: "interface {{ sw.access_intf }}"
+        lines:
+          - "switchport mode access"
+          - "switchport access vlan {{ sw.access_vlan }}"
+          - "no shutdown"

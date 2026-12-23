@@ -1,0 +1,51 @@
+---
+- name: Fase 7 - Routers CE y eBGP 64000
+  hosts: ce_routers
+  gather_facts: false
+  become: true
+  become_method: enable
+  vars:
+    ce: "{{ ejercicio_uic2026.ce_nodes[inventory_hostname] }}"
+  tasks:
+    - name: Configurar CE-SUCURSAL
+      when: inventory_hostname == 'CE-SUCURSAL'
+      cisco.ios.ios_config:
+        lines:
+          - "interface Ethernet0/1"
+          - " no shutdown"
+          - "interface Ethernet0/1.{{ ce.subif_10.dot1q }}"
+          - " encapsulation dot1q {{ ce.subif_10.dot1q }}"
+          - " ip address {{ ce.subif_10.ip }}"
+          - " no shutdown"
+          - "interface Ethernet0/0"
+          - " ip address {{ ce.eth0_0 }}"
+          - " no shutdown"
+
+    - name: Configurar interfaces CE-MATRIZ-PRINCIPAL
+      when: inventory_hostname == 'CE-MATRIZ-PRINCIPAL'
+      cisco.ios.ios_config:
+        lines:
+          - "interface Ethernet0/0"
+          - " ip address {{ ce.eth0_0 }}"
+          - " no shutdown"
+          - "interface Ethernet0/1"
+          - " ip address {{ ce.eth0_1 }}"
+          - " no shutdown"
+          - "router bgp {{ ce.bgp_asn }}"
+          - " bgp router-id 10.20.20.1"
+          - " neighbor {{ ce.peer_ip }} remote-as {{ ce.peer_asn }}"
+          - " address-family ipv4"
+          - "  neighbor {{ ce.peer_ip }} activate"
+          - "  redistribute connected"
+          - "  exit-address-family"
+
+    - name: Configurar CE-MATRIZ-BACKUP
+      when: inventory_hostname == 'CE-MATRIZ-BACKUP'
+      cisco.ios.ios_config:
+        lines:
+          - "interface Ethernet0/0"
+          - " ip address {{ ce.eth0_0 }}"
+          - " no shutdown"
+          - "interface Ethernet0/1"
+          - " ip address {{ ce.eth0_1 }}"
+          - " no shutdown"

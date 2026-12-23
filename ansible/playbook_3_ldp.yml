@@ -7,20 +7,9 @@
   vars:
     node: "{{ mpls_nodes[inventory_hostname] }}"
   tasks:
-    - name: Configurar LDP router-id y protocolo
+    - name: Habilitar mpls ip en interfaces core
       cisco.ios.ios_config:
-        lines:
-          - "mpls ldp router-id Loopback0 force"
-          - "mpls ip"
-
-    - name: Activar MPLS IP en interfaces core
-      cisco.ios.ios_config:
-        parents: "interface {{ item }}"
+        parents: "interface {{ item.name }}"
         lines:
           - "mpls ip"
       loop: "{{ node.core_intfs }}"
-
-    - name: Verificar vecinos LDP
-      cisco.ios.ios_command:
-        commands:
-          - "show mpls ldp neighbor"
