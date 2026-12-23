@@ -1,0 +1,30 @@
+[ERROR]: Task failed: Action failed: libssh: The authenticity of host '192.168.223.136' can't be established due to 'Host is unknown: a8:fd:69:04:f5:61:43:42:ca:1e:95:6c:fe:17:0f:76:bf:e4:c5:a9'.
+The ssh-rsa key fingerprint is SHA1:qP1pBPVhQ0LKHpVs/hcPdr/kxak.
+Origin: <adhoc 'ansible.netcommon.cli_command' task>
+
+{'action': 'ansible.netcommon.cli_command', 'args': {'command': 'show running-config'}, 'timeout': 0, 'async_val': [...]
+
+RR | FAILED! => {
+    "changed": false,
+    "msg": "libssh: The authenticity of host '192.168.223.136' can't be established due to 'Host is unknown: a8:fd:69:04:f5:61:43:42:ca:1e:95:6c:fe:17:0f:76:bf:e4:c5:a9'.\nThe ssh-rsa key fingerprint is SHA1:qP1pBPVhQ0LKHpVs/hcPdr/kxak."
+}
+[ERROR]: Task failed: Action failed: libssh: The authenticity of host '192.168.223.135' can't be established due to 'Host is unknown: 22:8b:3d:43:fd:f7:4b:b0:72:b2:1d:78:20:d3:7a:5b:aa:88:20:41'.
+The ssh-rsa key fingerprint is SHA1:Ios9Q/33S7Bysh14INN6W6qIIEE.
+Origin: <adhoc 'ansible.netcommon.cli_command' task>
+
+{'action': 'ansible.netcommon.cli_command', 'args': {'command': 'show running-config'}, 'timeout': 0, 'async_val': [...]
+
+P | FAILED! => {
+    "changed": false,
+    "msg": "libssh: The authenticity of host '192.168.223.135' can't be established due to 'Host is unknown: 22:8b:3d:43:fd:f7:4b:b0:72:b2:1d:78:20:d3:7a:5b:aa:88:20:41'.\nThe ssh-rsa key fingerprint is SHA1:Ios9Q/33S7Bysh14INN6W6qIIEE."
+}
+[ERROR]: Task failed: Action failed: libssh: The authenticity of host '192.168.223.134' can't be established due to 'Host is unknown: 13:5b:08:a3:b2:b5:30:b2:2f:ee:ca:22:f8:5e:9e:83:24:21:5e:f6'.
+The ssh-rsa key fingerprint is SHA1:E1sIo7K1MLIv7soi+F6egyQhXvY.
+Origin: <adhoc 'ansible.netcommon.cli_command' task>
+
+{'action': 'ansible.netcommon.cli_command', 'args': {'command': 'show running-config'}, 'timeout': 0, 'async_val': [...]
+
+PE-02 | FAILED! => {
+    "changed": false,
+    "msg": "libssh: The authenticity of host '192.168.223.134' can't be established due to 'Host is unknown: 13:5b:08:a3:b2:b5:30:b2:2f:ee:ca:22:f8:5e:9e:83:24:21:5e:f6'.\nThe ssh-rsa key fingerprint is SHA1:E1sIo7K1MLIv7soi+F6egyQhXvY."
+}

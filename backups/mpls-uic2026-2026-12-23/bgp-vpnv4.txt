@@ -1,0 +1,10 @@
+[ERROR]: Task failed: Action failed: libssh: The authenticity of host '192.168.223.136' can't be established due to 'Host is unknown: a8:fd:69:04:f5:61:43:42:ca:1e:95:6c:fe:17:0f:76:bf:e4:c5:a9'.
+The ssh-rsa key fingerprint is SHA1:qP1pBPVhQ0LKHpVs/hcPdr/kxak.
+Origin: <adhoc 'ansible.netcommon.cli_command' task>
+
+{'action': 'ansible.netcommon.cli_command', 'args': {'command': 'show ip bgp vpnv4 all summary'}, 'timeout': 0, [...]
+
+RR | FAILED! => {
+    "changed": false,
+    "msg": "libssh: The authenticity of host '192.168.223.136' can't be established due to 'Host is unknown: a8:fd:69:04:f5:61:43:42:ca:1e:95:6c:fe:17:0f:76:bf:e4:c5:a9'.\nThe ssh-rsa key fingerprint is SHA1:qP1pBPVhQ0LKHpVs/hcPdr/kxak."
+}

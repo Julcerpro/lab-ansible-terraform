@@ -1,0 +1,10 @@
+[ERROR]: Task failed: Action failed: libssh: The authenticity of host '192.168.223.135' can't be established due to 'Host is unknown: 22:8b:3d:43:fd:f7:4b:b0:72:b2:1d:78:20:d3:7a:5b:aa:88:20:41'.
+The ssh-rsa key fingerprint is SHA1:Ios9Q/33S7Bysh14INN6W6qIIEE.
+Origin: <adhoc 'ansible.netcommon.cli_command' task>
+
+{'action': 'ansible.netcommon.cli_command', 'args': {'command': 'show mpls ldp neighbor'}, 'timeout': 0, [...]
+
+P | FAILED! => {
+    "changed": false,
+    "msg": "libssh: The authenticity of host '192.168.223.135' can't be established due to 'Host is unknown: 22:8b:3d:43:fd:f7:4b:b0:72:b2:1d:78:20:d3:7a:5b:aa:88:20:41'.\nThe ssh-rsa key fingerprint is SHA1:Ios9Q/33S7Bysh14INN6W6qIIEE."
+}
