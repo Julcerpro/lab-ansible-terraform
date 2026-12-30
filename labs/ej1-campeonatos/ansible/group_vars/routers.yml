@@ -1,0 +1,3 @@
+ansible_password: 'j12345'
+ansible_become_password: 'j12345'
+ansible_network_cli_transport: paramiko
